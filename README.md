@@ -1,5 +1,19 @@
 # sd-webui-prompt-studio-local-deployment
 
+> **本地离线翻译接口**，给 `sd-webui-prompt-studio` / `prompt-all-in-one` 这类提示词扩展用，完全不依赖 Google / Bing / DeepL 等在线 API。
+> 支持 mBART-50、NLLB-200、M2M-100、OPUS-MT、腾讯 Hy-MT2 / Hy-MT3（GGUF 或 FP8）、以及任意本地 GGUF 大模型。
+> **仓库不含任何模型权重**：`models/` 是空的，模型在 WebUI 设置面板里点「下载 / 校验」按需拉到本地。
+
+## 安装
+
+```bash
+cd <你的 WebUI 目录>/extensions
+git clone https://github.com/CoolWind-NightRain/sd-webui-prompt-studio-local-deployment.git
+```
+
+重启 WebUI → **设置 → 本地翻译模型部署** → 选模型「下载 / 校验」→「初始化 / 预加载」→ 前端 Ctrl+F5 → 回 prompt-studio 的「翻译接口」下拉，选 `本地部署 / ...`。
+
+
 给 **sd-webui-prompt-studio-neo** / **sd-webui-prompt-all-in-one-neo** 这类提示词翻译扩展加一组**本地离线翻译接口**，可完全脱离 Google / Bing / DeepL 等在线接口工作。
 
 - 不改对方任何文件：只在 WebUI 进程里给对方的 `get_translate_apis()` 和 `translate()` 打包装函数（monkey patch）。
@@ -177,3 +191,28 @@ python\python.exe extensions\sd-webui-prompt-studio-local-deployment\tests\selft
 
 它会用临时目录（`_empty_state_test`）模拟「一个模型都没有」：
 打印空仓面板提示 → 验证未下载时的错误文案 → 走 `download_iter()` 流式下载（默认只下 `opus_en_zh`，约 300 MB）→ 加载并双向翻译 → 删掉临时目录。
+
+## 目录结构
+
+```
+sd-webui-prompt-studio-local-deployment/
+├── install.py                    # 依赖检查（sentencepiece / sacremoses / transformers / huggingface_hub）
+├── lpd_cli.py                    # 脱离 WebUI 的单文件加载器（自检脚本用）
+├── config.json                   # 接口/模型/设备/下载源配置
+├── models/                       # 空目录：模型下载到这里（不进 git）
+├── scripts/
+│   ├── prompt_local_deploy.py    # WebUI 入口：注入 + 路由 + 设置面板
+│   └── lpd/
+│       ├── registry.py           # 模型清单、接口清单、语言代码映射
+│       ├── runtime.py            # 加载 / 推理 / 显存管理 / GGUF / FP8 反量化
+│       ├── integration.py        # 对 physton 扩展的 monkey patch（含 mbart50 接管）
+│       ├── httpapi.py            # /lpd/* 路由
+│       ├── ui.py                 # 设置页 Gradio 面板
+│       ├── config.py             # config.json 读写
+│       └── paths.py              # 目录解析
+└── tests/selftest.py             # 离线自检
+```
+
+## 许可
+
+MIT，见 [LICENSE](LICENSE)。

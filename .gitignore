@@ -1,0 +1,23 @@
+# 模型权重一律不进仓库（本扩展默认 models/ 就是下载目标）
+models/*
+!models/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# WebUI 运行时
+*.log
+tmp/
+output/
+config.local.json
+
+# 系统垃圾
+.DS_Store
+Thumbs.db
+desktop.ini
+node_modules/
+.idea/
+.vscode/

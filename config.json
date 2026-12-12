@@ -1,0 +1,20 @@
+{
+  "models_dir": "models",
+  "device": "auto",
+  "dtype": "auto",
+  "max_loaded_models": 2,
+  "unload_after_seconds": 0,
+  "num_beams": 4,
+  "max_new_tokens": 512,
+  "inject_translate_apis": true,
+  "preload_api": "",
+  "preload_delay": 10,
+  "allow_online_load": false,
+  "extra_models_dirs": [
+    "../sd-webui-prompt-studio-neo/models",
+    "../sd-webui-prompt-all-in-one-neo/models",
+    "../sd-webui-tagcomplete-prompt-all-in-one/models"
+  ],
+  "hf_endpoint": "",
+  "gguf_disable_thinking": true
+}
